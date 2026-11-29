@@ -52,7 +52,7 @@ class TechStackResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
     
     languages: list[str]
-    frameworks_and_platform: list[str] = Field(alias="frameworksAndPlatforms")
+    frameworks_and_platforms: list[str] = Field(alias="frameworksAndPlatforms")
     databases: list[str]
     cloud_and_devops: list[str] = Field(alias="cloudAndDevOps")
     others: list[str]

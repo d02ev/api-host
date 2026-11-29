@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     github_workflow_file_path: str
     telegram_bot_token: str
     telegram_chat_id: str
+    api_host_api_key: str
     
     
 @lru_cache(maxsize=1)
