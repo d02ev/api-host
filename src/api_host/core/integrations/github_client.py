@@ -2,10 +2,10 @@ from github import Auth, Github, GithubException
 from api_host.core.config import Settings
 
 class GitHubClient:
-    def __init__(self, token: str, owner: str, repo_name: str) -> None:
-        self._github = Github(Auth.Token(token))
-        self._repo = self._github.get_repo(f"{owner}/{repo_name}")
+    def __init__(self) -> None:
         self._settings = Settings()
+        self._github = Github(Auth.Token(self._settings.github_pat))
+        self._repo = self._github.get_repo(f"{self._settings.github_owner}/{self._settings.github_repo}")
         
         
     def init_workflow(self, record_id: str, compiled_file_name: str, pushed_file_name: str) -> None:

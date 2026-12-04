@@ -1,10 +1,10 @@
-from supabase import create_client, Client
+from supabase import Client
 from api_host.core.config import get_settings
-from functools import lru_cache
 
-@lru_cache(maxsize=1)
-def get_supabase_client() -> Client:
+def get_database_client() -> Client:
     settings = get_settings()
-    supabase_client = create_client(settings.supabase_url, settings.supabase_service_role_key)
+    db_client = Client(
+            settings.supabase_url, settings.supabase_service_role_key
+    )
     
-    return supabase_client
+    return db_client

@@ -67,3 +67,13 @@ class ResumeResponse(BaseModel):
     experience: list[ExperienceResponse]
     project: list[ProjectResponse]
     techstack: TechStackResponse = Field(validation_alias="techstack", serialization_alias="techStack")
+    
+class GenerateResumeRequest(BaseModel):
+    data: ResumeResponse
+    resume_name: str = Field(alias="resumeName")
+    company_name: str | None = Field(alias="companyName")
+    
+class ResumeGenerationResponse(BaseModel):
+    job_id: int = Field(alias="jobId")
+    resume_name: str = Field(alias="resumeName")
+    json_file_name: str = Field(alias="jsonFileName")
